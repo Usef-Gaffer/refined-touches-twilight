@@ -8,11 +8,8 @@
     "en": "Arabic-first Twilight theme for branding, marketing and social media services — a refined dark design, full RTL support and ready-made home components."
   },
   "version": "1.0.0",
-  "author": {
-    "name": "Refined Touches",
-    "email": "media.more00@gmail.com"
-  },
   "repository": "https://github.com/Usef-Gaffer/refined-touches-twilight.git",
+  "author_email": "media.more00@gmail.com",
   "support_url": "https://github.com/Usef-Gaffer/refined-touches-twilight/issues",
   "features": [
     "mega-menu",
