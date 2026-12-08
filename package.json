@@ -1,0 +1,14 @@
+{
+  "name": "refined-touches-twilight",
+  "version": "1.0.0",
+  "private": true,
+  "description": "لمسات راقية — Salla Twilight theme (Twig)",
+  "scripts": {
+    "dev": "salla theme dev",
+    "doctor": "salla theme doctor",
+    "publish": "salla theme publish"
+  },
+  "devDependencies": {
+    "@salla.sa/cli": "latest"
+  }
+}

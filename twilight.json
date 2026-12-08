@@ -1,0 +1,175 @@
+{
+  "name": {
+    "ar": "لمسات راقية",
+    "en": "Refined Touches"
+  },
+  "description": {
+    "ar": "ثيم عربي أولاً لخدمات الهوية والتسويق والسوشيال ميديا — تصميم داكن أنيق، دعم كامل لـ RTL، ومكوّنات جاهزة للصفحة الرئيسية.",
+    "en": "Arabic-first Twilight theme for branding, marketing and social media services — a refined dark design, full RTL support and ready-made home components."
+  },
+  "version": "1.0.0",
+  "author": {
+    "name": "Refined Touches",
+    "email": "media.more00@gmail.com"
+  },
+  "repository": "https://github.com/Usef-Gaffer/lamsa.git",
+  "support_url": "https://github.com/Usef-Gaffer/lamsa/issues",
+  "features": [
+    "mega-menu",
+    "wishlist",
+    "reviews",
+    "filters",
+    "localization"
+  ],
+  "settings": [
+    {
+      "id": "header_is_sticky",
+      "type": "boolean",
+      "format": "switch",
+      "value": true,
+      "label": { "ar": "تثبيت القائمة العلوية", "en": "Sticky header" }
+    },
+    {
+      "id": "header_layout",
+      "type": "dropdown-list",
+      "format": "dropdown-list",
+      "value": "default",
+      "label": { "ar": "شكل القائمة العلوية", "en": "Header layout" },
+      "options": [
+        { "value": "default", "label": { "ar": "كامل", "en": "Default" } },
+        { "value": "lite", "label": { "ar": "مبسط", "en": "Lite" } }
+      ]
+    },
+    {
+      "id": "footer_layout",
+      "type": "dropdown-list",
+      "format": "dropdown-list",
+      "value": "columns",
+      "label": { "ar": "شكل الفوتر", "en": "Footer layout" },
+      "options": [
+        { "value": "columns", "label": { "ar": "أعمدة", "en": "Columns" } },
+        { "value": "centered", "label": { "ar": "مركزي", "en": "Centered" } }
+      ]
+    },
+    {
+      "id": "theme_mode",
+      "type": "dropdown-list",
+      "format": "dropdown-list",
+      "value": "dark",
+      "label": { "ar": "مظهر المتجر", "en": "Store color mode" },
+      "options": [
+        { "value": "dark", "label": { "ar": "داكن", "en": "Dark" } },
+        { "value": "light", "label": { "ar": "فاتح", "en": "Light" } }
+      ]
+    },
+    {
+      "id": "show_tags",
+      "type": "boolean",
+      "format": "switch",
+      "value": true,
+      "label": { "ar": "إظهار وسوم المنتجات", "en": "Show product tags" }
+    },
+    {
+      "id": "product_show_breadcrumbs",
+      "type": "boolean",
+      "format": "switch",
+      "value": true,
+      "label": { "ar": "مسار التصفح", "en": "Product breadcrumbs" }
+    },
+    {
+      "id": "enable_add_product_toast",
+      "type": "boolean",
+      "format": "switch",
+      "value": true,
+      "label": { "ar": "تنبيه إضافة المنتج", "en": "Add-to-cart toast" }
+    },
+    {
+      "id": "brand_phone",
+      "type": "text",
+      "format": "text",
+      "value": "+0966562198055",
+      "label": { "ar": "رقم خدمة العملاء", "en": "Customer care number" }
+    },
+    {
+      "id": "brand_email",
+      "type": "text",
+      "format": "text",
+      "value": "media.more00@gmail.com",
+      "label": { "ar": "بريد التواصل", "en": "Contact email" }
+    }
+  ],
+  "components": [
+    {
+      "name": "refined-hero",
+      "title": { "ar": "الواجهة الرئيسية", "en": "Refined Hero" },
+      "icon": "sicon-layout-grid-rearrange",
+      "path": "home.refined-hero",
+      "fields": [
+        { "id": "eyebrow", "type": "string", "label": { "ar": "نص صغير أعلى العنوان", "en": "Eyebrow" }, "required": false },
+        { "id": "title", "type": "string", "label": { "ar": "العنوان الرئيسي", "en": "Title" }, "required": false },
+        { "id": "description", "type": "textarea", "format": "textarea", "label": { "ar": "الوصف", "en": "Description" }, "required": false },
+        { "id": "primary_label", "type": "string", "label": { "ar": "نص الزر الأساسي", "en": "Primary button label" }, "required": false },
+        { "id": "primary_link", "type": "string", "format": "link", "label": { "ar": "رابط الزر الأساسي", "en": "Primary button link" }, "required": false },
+        { "id": "secondary_label", "type": "string", "label": { "ar": "نص الزر الثانوي", "en": "Secondary button label" }, "required": false },
+        { "id": "secondary_link", "type": "string", "format": "link", "label": { "ar": "رابط الزر الثانوي", "en": "Secondary button link" }, "required": false },
+        { "id": "image", "type": "string", "format": "image", "label": { "ar": "صورة الواجهة", "en": "Hero image" }, "required": false }
+      ]
+    },
+    {
+      "name": "refined-services",
+      "title": { "ar": "شبكة الخدمات", "en": "Services Grid" },
+      "icon": "sicon-apps",
+      "path": "home.refined-services",
+      "fields": [
+        { "id": "title", "type": "string", "label": { "ar": "العنوان", "en": "Title" }, "required": false },
+        { "id": "description", "type": "textarea", "format": "textarea", "label": { "ar": "الوصف", "en": "Description" }, "required": false }
+      ]
+    },
+    {
+      "name": "refined-products-slider",
+      "title": { "ar": "سلايدر المنتجات", "en": "Products Slider" },
+      "icon": "sicon-image-carousel",
+      "path": "home.refined-products-slider",
+      "fields": [
+        { "id": "title", "type": "string", "label": { "ar": "العنوان", "en": "Title" }, "required": false },
+        { "id": "source", "type": "dropdown-list", "format": "dropdown-list", "value": "featured", "label": { "ar": "مصدر المنتجات", "en": "Products source" },
+          "options": [
+            { "value": "featured", "label": { "ar": "مختاراتنا", "en": "Featured" } },
+            { "value": "latest", "label": { "ar": "الأحدث", "en": "Latest" } },
+            { "value": "on-sale", "label": { "ar": "عليها خصم", "en": "On sale" } },
+            { "value": "best-selling", "label": { "ar": "الأكثر مبيعاً", "en": "Best selling" } }
+          ]
+        },
+        { "id": "limit", "type": "number", "format": "number", "value": 8, "label": { "ar": "عدد المنتجات", "en": "Products count" }, "required": false }
+      ]
+    },
+    {
+      "name": "brand-proof",
+      "title": { "ar": "أرقام وإثباتات", "en": "Brand Proof" },
+      "icon": "sicon-chart-bar",
+      "path": "home.brand-proof",
+      "fields": [
+        { "id": "title", "type": "string", "label": { "ar": "العنوان", "en": "Title" }, "required": false },
+        { "id": "description", "type": "textarea", "format": "textarea", "label": { "ar": "الوصف", "en": "Description" }, "required": false }
+      ]
+    },
+    {
+      "name": "refined-reviews",
+      "title": { "ar": "آراء العملاء", "en": "Customer Reviews" },
+      "icon": "sicon-comment-text",
+      "path": "home.refined-reviews",
+      "fields": [
+        { "id": "title", "type": "string", "label": { "ar": "العنوان", "en": "Title" }, "required": false }
+      ]
+    }
+  ],
+  "home": {
+    "blocks": [
+      { "type": "refined-hero", "enabled": true },
+      { "type": "refined-services", "enabled": true },
+      { "type": "refined-products-slider", "enabled": true },
+      { "type": "brand-proof", "enabled": true },
+      { "type": "refined-reviews", "enabled": true }
+    ]
+  }
+}

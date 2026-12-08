@@ -1,0 +1,58 @@
+{# Refined Touches — footer with contact card #}
+{% set rt_phone = theme.settings.get('brand_phone', '') %}
+{% set rt_email = theme.settings.get('brand_email', '') %}
+{% set rt_layout = theme.settings.get('footer_layout', 'columns') %}
+
+<footer class="rt-footer rt-footer--{{ rt_layout }}">
+  <div class="rt-container rt-footer__grid">
+
+    <div class="rt-footer__brand">
+      {% if store.logo is not empty %}
+        <img src="{{ store.logo }}" alt="{{ store.name }}" width="82">
+      {% endif %}
+      <p class="rt-muted">{{ trans('footer.tagline') }}</p>
+    </div>
+
+    <div class="rt-footer__col">
+      <b>{{ trans('common.returns') }}</b>
+      <a href="/pages/returns">{{ trans('common.returns') }}</a>
+      <a href="/pages/terms">{{ trans('common.terms') }}</a>
+      <a href="/pages/privacy">{{ trans('common.privacy') }}</a>
+    </div>
+
+    <div class="rt-footer__col">
+      <b>{{ trans('common.contact') }}</b>
+      <a href="/about">{{ trans('common.about') }}</a>
+      <a href="/reviews">{{ trans('common.reviews') }}</a>
+      <a href="/blog">{{ trans('common.blog') }}</a>
+      <a href="/faq">{{ trans('common.faq') }}</a>
+      {% if rt_phone is not empty %}<a class="rt-footer__contact" href="tel:{{ rt_phone }}">☎ {{ rt_phone }}</a>{% endif %}
+      {% if rt_email is not empty %}<a class="rt-footer__contact" href="mailto:{{ rt_email }}">✉ {{ rt_email }}</a>{% endif %}
+    </div>
+
+    <div class="rt-footer__col">
+      <b>{{ trans('footer.newsletter') }}</b>
+      <form class="rt-news" data-rt-newsletter>
+        <input class="rt-field" type="email" placeholder="{{ trans('footer.email_placeholder') }}" required>
+        <button class="rt-btn rt-btn--primary" type="submit">{{ trans('footer.subscribe') }}</button>
+      </form>
+    </div>
+  </div>
+
+  <div class="rt-container rt-footer__bottom">
+    <div class="rt-footer__fineprint">
+      © {{ "now"|date("Y") }} {{ trans('footer.rights') }}
+      <span>{{ trans('footer.note') }}</span>
+    </div>
+
+    <div class="rt-contact-card">
+      <div class="rt-contact-card__head">
+        <b>{{ trans('common.contact_us') }}</b>
+        {% if rt_email is not empty %}<a href="mailto:{{ rt_email }}"><span class="ci">✉</span>{{ rt_email }}</a>{% endif %}
+      </div>
+      {% if rt_phone is not empty %}
+        <a class="rt-contact-card__line" href="tel:{{ rt_phone }}"><span class="ci">☎</span>{{ rt_phone }}</a>
+      {% endif %}
+    </div>
+  </div>
+</footer>

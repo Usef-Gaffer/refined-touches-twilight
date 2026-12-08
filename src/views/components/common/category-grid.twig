@@ -1,0 +1,25 @@
+{# Category grid — built from Salla categories #}
+{% if categories is defined and categories is not empty %}
+  <section class="rt-section rt-cats-section">
+    <div class="rt-container">
+      <div class="rt-section-head">
+        <div>
+          <span class="rt-eyebrow">{{ trans('common.shop') }}</span>
+          <h2>{{ trans('home.services.title') }}</h2>
+        </div>
+        <a class="rt-btn rt-btn--ghost" href="/products">{{ trans('common.view_all') }} →</a>
+      </div>
+      <div class="rt-cats">
+        {% for category in categories %}
+          <a class="rt-cat" href="{{ category.url }}">
+            <span class="rt-cat__icon">{{ category.icon ?? '◇' }}</span>
+            <strong>{{ category.name }}</strong>
+            {% if category.products_count is defined %}
+              <small>{{ category.products_count }} {{ trans('common.products') }}</small>
+            {% endif %}
+          </a>
+        {% endfor %}
+      </div>
+    </div>
+  </section>
+{% endif %}

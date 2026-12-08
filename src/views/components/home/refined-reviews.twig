@@ -1,0 +1,33 @@
+{# Home block: customer reviews (testimonials) #}
+{% set en = (theme.language ?? 'ar') == 'en' %}
+{% set rv_title = title ?? trans('home.reviews.title') %}
+
+<section class="rt-section rt-reviews">
+  <div class="rt-container">
+    <div class="rt-section-head">
+      <div>
+        <span class="rt-eyebrow">{{ trans('common.reviews') }}</span>
+        <h2>{{ rv_title }}</h2>
+      </div>
+      <a class="rt-btn rt-btn--ghost" href="/reviews">{{ trans('common.view_all') }} →</a>
+    </div>
+
+    <div class="rt-review-grid">
+      <article class="rt-review">
+        <div class="rt-stars">★★★★★</div>
+        <p>{{ en ? 'A refined team that turned our idea into a clear, memorable brand identity.' : 'فريق راقٍ حوّل فكرتنا إلى هوية واضحة ومؤثرة.' }}</p>
+        <small>{{ en ? 'Startup founder' : 'مؤسس شركة ناشئة' }}</small>
+      </article>
+      <article class="rt-review">
+        <div class="rt-stars">★★★★★</div>
+        <p>{{ en ? 'Fast delivery and a consistent visual system we apply everywhere with ease.' : 'تسليم سريع ونظام بصري متسق نطبقه في كل مكان بسهولة.' }}</p>
+        <small>{{ en ? 'Marketing manager' : 'مديرة تسويق' }}</small>
+      </article>
+      <article class="rt-review">
+        <div class="rt-stars">★★★★★</div>
+        <p>{{ en ? 'Our social accounts finally look professional and our engagement grew.' : 'حساباتنا أخيراً بدت احترافية والتفاعل زاد.' }}</p>
+        <small>{{ en ? 'Online store owner' : 'صاحبة متجر إلكتروني' }}</small>
+      </article>
+    </div>
+  </div>
+</section>

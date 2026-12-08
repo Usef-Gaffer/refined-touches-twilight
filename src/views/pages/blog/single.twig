@@ -1,0 +1,44 @@
+{#
+  Refined Touches — Journal (blog) single article
+  ------------------------------------------------------------------
+  Salla passes `article` here.
+#}
+{% extends "layouts.master" %}
+
+{% set en = (theme.language ?? 'ar') == 'en' %}
+
+{% block title %}{{ article.title }} — {{ store.name }}{% endblock %}
+
+{% block content %}
+  <section class="rt-page-hero rt-page-hero--slim">
+    <div class="rt-container">
+      {% include 'components.common.breadcrumbs' %}
+      <div class="rt-page-hero__inner">
+        <span class="rt-eyebrow">{{ trans('common.blog') }}</span>
+        <h1>{{ article.title }}</h1>
+        <div class="rt-post-meta">
+          {% if article.author is defined and article.author is not empty %}
+            <span>{{ trans('blog.by') }} {{ article.author }}</span>
+          {% endif %}
+          {% if article.created_at is defined %}
+            <span>{{ article.created_at|date('Y-m-d') }}</span>
+          {% endif %}
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="rt-section">
+    <div class="rt-container rt-article">
+      {% if article.image is defined and article.image is not empty %}
+        <img class="rt-article__cover" src="{{ article.image }}" alt="{{ article.title }}">
+      {% endif %}
+      <article class="rt-prose">{{ article.content|raw }}</article>
+
+      <div class="rt-article__foot">
+        <a class="rt-btn rt-btn--ghost" href="/blog">← {{ trans('common.blog') }}</a>
+        <a class="rt-btn rt-btn--primary" href="/products">{{ trans('common.shop') }}</a>
+      </div>
+    </div>
+  </section>
+{% endblock %}

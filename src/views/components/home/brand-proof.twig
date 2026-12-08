@@ -1,0 +1,24 @@
+{# Home block: brand proof / stats #}
+{% set en = (theme.language ?? 'ar') == 'en' %}
+{% set pf_title = title ?? trans('home.proof.title') %}
+{% set pf_desc  = description ?? trans('home.proof.description') %}
+
+<section class="rt-section rt-proof">
+  <div class="rt-container rt-proof__grid">
+    <div class="rt-proof__copy">
+      <span class="rt-eyebrow">{{ trans('about.values_title') }}</span>
+      <h2>{{ pf_title }}</h2>
+      <p class="rt-muted">{{ pf_desc }}</p>
+      <div class="rt-proof__points">
+        <span>✓ {{ en ? 'Clear strategy' : 'استراتيجية واضحة' }}</span>
+        <span>✓ {{ en ? 'Scalable design' : 'تصميم قابل للنمو' }}</span>
+        <span>✓ {{ en ? 'Ongoing support' : 'دعم مستمر' }}</span>
+      </div>
+    </div>
+    <div class="rt-proof__stats">
+      <div><strong>1,200+</strong><span>{{ en ? 'clients served' : 'عميل خدمناهم' }}</span></div>
+      <div><strong>85+</strong><span>{{ en ? 'partner companies' : 'شركة متعاقدة' }}</span></div>
+      <div><strong>4.8/5</strong><span>{{ en ? 'average rating' : 'تقييمنا العام' }}</span></div>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,36 @@
+{# Home block: enhanced hero #}
+{% set hero_eyebrow = eyebrow ?? trans('home.hero.eyebrow') %}
+{% set hero_title   = title ?? trans('home.hero.title') %}
+{% set hero_desc    = description ?? trans('home.hero.description') %}
+{% set hero_img     = image ?? '' %}
+
+<section class="rt-hero">
+  <div class="rt-container rt-hero__grid">
+    <div class="rt-hero__copy">
+      <span class="rt-eyebrow">{{ hero_eyebrow }}</span>
+      <h1>{{ hero_title }}</h1>
+      <p class="rt-lead">{{ hero_desc }}</p>
+      <div class="rt-hero__actions">
+        <a class="rt-btn rt-btn--primary" href="{{ primary_link ?? '/products' }}">{{ primary_label ?? trans('home.hero.primary') }}</a>
+        <a class="rt-btn rt-btn--ghost" href="{{ secondary_link ?? '/about' }}">{{ secondary_label ?? trans('home.hero.secondary') }}</a>
+      </div>
+      <div class="rt-hero__badges">
+        <span>✓ {{ trans('about.method') }}</span>
+        <span>✓ {{ trans('about.vision') }}</span>
+        <span>✓ {{ trans('about.promise') }}</span>
+      </div>
+    </div>
+
+    <div class="rt-hero__art">
+      {% if hero_img is not empty %}
+        <img src="{{ hero_img }}" alt="{{ store.name }}">
+      {% elseif store.logo is not empty %}
+        <img src="{{ store.logo }}" alt="{{ store.name }}">
+      {% endif %}
+      <span class="rt-hero__ring rt-hero__ring--1"></span>
+      <span class="rt-hero__ring rt-hero__ring--2"></span>
+      <span class="rt-hero__float rt-hero__float--1">★ {{ trans('home.reviews.title') }}</span>
+      <span class="rt-hero__float rt-hero__float--2">◈ {{ trans('common.shop') }}</span>
+    </div>
+  </div>
+</section>

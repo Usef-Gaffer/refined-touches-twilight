@@ -1,0 +1,63 @@
+{#
+  Refined Touches — Cart page
+  ------------------------------------------------------------------
+  Renders the Salla `cart` object. Falls back to an empty state.
+#}
+{% extends "layouts.master" %}
+
+{% set en = (theme.language ?? 'ar') == 'en' %}
+
+{% block content %}
+  <section class="rt-page-hero rt-page-hero--slim">
+    <div class="rt-container">
+      {% include 'components.common.breadcrumbs' %}
+      <div class="rt-page-hero__inner">
+        <span class="rt-eyebrow">{{ trans('common.cart') }}</span>
+        <h1>{{ trans('cart.title') }}</h1>
+      </div>
+    </div>
+  </section>
+
+  <section class="rt-section rt-cart">
+    <div class="rt-container">
+      {% if cart is defined and cart.items is defined and cart.items is not empty %}
+        <div class="rt-cart__layout">
+          <div class="rt-cart__items">
+            {% for item in cart.items %}
+              <div class="rt-cart__row">
+                <div class="rt-cart__thumb">
+                  {% if item.product.image is defined and item.product.image.url is defined %}
+                    <img src="{{ item.product.image.url }}" alt="{{ item.product.name }}">
+                  {% elseif item.product.image is defined and item.product.image is not empty %}
+                    <img src="{{ item.product.image }}" alt="{{ item.product.name }}">
+                  {% else %}
+                    <span>{{ item.product.name|slice(0, 1) }}</span>
+                  {% endif %}
+                </div>
+                <div class="rt-cart__info">
+                  <a href="{{ item.product.url }}">{{ item.product.name }}</a>
+                  <div class="rt-cart__qty">{{ trans('product.quantity') }}: {{ item.quantity }}</div>
+                </div>
+                <div class="rt-cart__price">{{ item.total ?? item.price }}</div>
+              </div>
+            {% endfor %}
+          </div>
+
+          <aside class="rt-cart__side">
+            <h3>{{ trans('cart.summary') }}</h3>
+            <div class="rt-cart__line"><span>{{ trans('common.total') }}</span><b>{{ cart.total ?? cart.total_price }}</b></div>
+            <a class="rt-btn rt-btn--primary rt-btn--block" href="/checkout">{{ trans('common.checkout') }}</a>
+            <a class="rt-link" href="/products">{{ trans('cart.continue') }}</a>
+          </aside>
+        </div>
+      {% else %}
+        <div class="rt-empty">
+          <span class="rt-empty__icon">🛍</span>
+          <p>{{ trans('common.empty_cart') }}</p>
+          <small class="rt-muted">{{ trans('cart.empty_note') }}</small>
+          <a class="rt-btn rt-btn--primary" href="/products">{{ trans('common.back_to_shop') }}</a>
+        </div>
+      {% endif %}
+    </div>
+  </section>
+{% endblock %}

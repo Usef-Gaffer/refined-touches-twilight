@@ -1,0 +1,12 @@
+{#
+  Refined Touches — Home page
+  ------------------------------------------------------------------
+  {% component home %} renders the home blocks declared in
+  twilight.json (home.blocks) using the Theme Components defined
+  in the same file (components[].path -> src/views/components/home/*).
+#}
+{% extends "layouts.master" %}
+
+{% block content %}
+  {% component home %}
+{% endblock %}

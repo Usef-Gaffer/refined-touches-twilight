@@ -1,0 +1,47 @@
+{#
+  Section: About (values + stats + promise)
+  Included by pages/page-single.twig when the page matches "about".
+#}
+{% set en = (theme.language ?? 'ar') == 'en' %}
+
+<div class="rt-about">
+  <p class="rt-about__intro rt-lead">{{ trans('about.intro') }}</p>
+
+  <div class="rt-value-grid">
+    <article class="rt-value">
+      <span class="rt-value__icon">✦</span>
+      <h3>{{ trans('about.vision') }}</h3>
+      <p class="rt-muted">{{ trans('about.vision_text') }}</p>
+    </article>
+    <article class="rt-value">
+      <span class="rt-value__icon">◈</span>
+      <h3>{{ trans('about.mission') }}</h3>
+      <p class="rt-muted">{{ trans('about.mission_text') }}</p>
+    </article>
+    <article class="rt-value">
+      <span class="rt-value__icon">❖</span>
+      <h3>{{ trans('about.method') }}</h3>
+      <p class="rt-muted">{{ trans('about.method_text') }}</p>
+    </article>
+    <article class="rt-value">
+      <span class="rt-value__icon">♡</span>
+      <h3>{{ trans('about.values') }}</h3>
+      <p class="rt-muted">{{ trans('about.values_text') }}</p>
+    </article>
+  </div>
+
+  <div class="rt-stats-band">
+    <div><strong>1,200+</strong><span>{{ en ? 'clients served' : 'عميل خدمناهم' }}</span></div>
+    <div><strong>85+</strong><span>{{ en ? 'partner companies' : 'شركة متعاقدة' }}</span></div>
+    <div><strong>9</strong><span>{{ en ? 'service categories' : 'تصنيفات خدمات' }}</span></div>
+    <div><strong>4.8/5</strong><span>{{ en ? 'average rating' : 'تقييمنا العام' }}</span></div>
+  </div>
+
+  <div class="rt-promise">
+    <span class="rt-eyebrow">{{ trans('about.why') }}</span>
+    <h2>{{ trans('about.promise') }}</h2>
+    <p class="rt-muted">{{ trans('about.why_text') }}</p>
+    <p class="rt-promise__line">✓ {{ trans('about.promise_text') }}</p>
+    <a class="rt-btn rt-btn--primary" href="/products">{{ trans('common.shop') }}</a>
+  </div>
+</div>

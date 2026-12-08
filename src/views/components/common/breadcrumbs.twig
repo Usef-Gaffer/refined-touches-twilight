@@ -1,0 +1,12 @@
+{# Breadcrumbs — respects the product_show_breadcrumbs setting #}
+{% if theme.settings.get('product_show_breadcrumbs', true) %}
+  <nav class="rt-crumbs" aria-label="breadcrumb">
+    <a href="/">{{ trans('common.home') }}</a>
+    <span>/</span>
+    {% if page.title is defined and page.title is not empty %}
+      <span class="rt-crumbs__current">{{ page.title }}</span>
+    {% elseif product is defined and product is not empty %}
+      <span class="rt-crumbs__current">{{ product.name }}</span>
+    {% endif %}
+  </nav>
+{% endif %}

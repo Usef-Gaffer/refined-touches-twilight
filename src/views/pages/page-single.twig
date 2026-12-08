@@ -1,0 +1,49 @@
+{#
+  Refined Touches — Static single page
+  ------------------------------------------------------------------
+  Rendered for every store "page" created in the Salla dashboard:
+  About, FAQ, Reviews, Terms, Privacy, Returns…
+  The page title + rich content come from Salla (page.title / page.content).
+  When the page URL matches a known section we also inject a richer,
+  fully designed block on top of the merchant content.
+#}
+{% extends "layouts.master" %}
+
+{% set en = (theme.language ?? 'ar') == 'en' %}
+{% set ref = ((page.slug ?? page.handle ?? '') ~ ' ' ~ (page.title ?? ''))|lower %}
+
+{% set is_about     = 'about' in ref or 'من نحن' in ref or 'عن الشركة' in ref %}
+{% set is_faq       = 'faq' in ref or 'سؤال' in ref or 'أسئلة' in ref %}
+{% set is_reviews   = 'review' in ref or 'رأي' in ref or 'آراء' in ref or 'تقييم' in ref %}
+{% set is_policies  = 'term' in ref or 'privacy' in ref or 'return' in ref or 'policy' in ref
+                      or 'سياس' in ref or 'شروط' in ref or 'خصوص' in ref or 'استبدال' in ref or 'استرجاع' in ref %}
+
+{% block content %}
+  <section class="rt-page-hero">
+    <div class="rt-container">
+      {% include 'components.common.breadcrumbs' %}
+      <div class="rt-page-hero__inner">
+        <span class="rt-eyebrow">{{ store.name }}</span>
+        <h1>{{ page.title ?? store.name }}</h1>
+      </div>
+    </div>
+  </section>
+
+  <section class="rt-section rt-page-body">
+    <div class="rt-container">
+      {% if is_about %}
+        {% include 'components.sections.about' %}
+      {% elseif is_faq %}
+        {% include 'components.sections.faq' %}
+      {% elseif is_reviews %}
+        {% include 'components.sections.reviews' %}
+      {% elseif is_policies %}
+        {% include 'components.sections.policies' %}
+      {% endif %}
+
+      {% if page.content is defined and page.content is not empty %}
+        <article class="rt-prose rt-merchant-content">{{ page.content|raw }}</article>
+      {% endif %}
+    </div>
+  </section>
+{% endblock %}
