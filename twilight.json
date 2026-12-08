@@ -53,6 +53,16 @@
                     "label": "داكن",
                     "value": "dark",
                     "key": "dark-mode-dark"
+                },
+                {
+                    "label": "فاتح",
+                    "value": "light",
+                    "key": "dark-mode-light"
+                },
+                {
+                    "label": "حسب جهاز الزائر",
+                    "value": "system",
+                    "key": "dark-mode-system"
                 }
             ],
             "options": [
@@ -71,7 +81,10 @@
                     "value": "system",
                     "key": "dark-mode-system"
                 }
-            ]
+            ],
+            "public": true,
+            "searchable": true,
+            "multichoice": true
         },
         {
             "id": "logo_dark",
@@ -81,8 +94,9 @@
             "label": "شعار الوضع الداكن (اختياري)",
             "description": "يظهر بدل شعار المتجر عندما تكون الصفحة داكنة. يُنصح بشعار فاتح بخلفية شفافة.",
             "value": null,
-            "required": false,
-            "placeholder": null
+            "required": true,
+            "placeholder": null,
+            "public": true
         },
         {
             "id": "dark_mode_toggle",
@@ -93,7 +107,8 @@
             "description": "يظهر في رأس الصفحة، ويحفظ اختيار الزائر بين الوضع الفاتح والداكن.",
             "value": true,
             "selected": true,
-            "required": false
+            "required": true,
+            "public": true
         },
         {
             "id": "product_card_layout",
@@ -109,6 +124,11 @@
                     "label": "عمودي",
                     "value": "vertical",
                     "key": "product-card-layout-vertical"
+                },
+                {
+                    "label": "أفقي",
+                    "value": "horizontal",
+                    "key": "product-card-layout-horizontal"
                 }
             ],
             "options": [
@@ -122,7 +142,10 @@
                     "value": "horizontal",
                     "key": "product-card-layout-horizontal"
                 }
-            ]
+            ],
+            "searchable": true,
+            "multichoice": true,
+            "public": true
         },
         {
             "id": "product_card_img_ratio",
@@ -138,6 +161,21 @@
                     "label": "حسب شكل الصورة",
                     "value": "auto",
                     "key": "product-card-img-ratio-auto"
+                },
+                {
+                    "label": "مربعة (1:1)",
+                    "value": "square",
+                    "key": "product-card-img-ratio-square"
+                },
+                {
+                    "label": "مستطيلة أفقية (4:3)",
+                    "value": "landscape",
+                    "key": "product-card-img-ratio-landscape"
+                },
+                {
+                    "label": "طولية (3:4)",
+                    "value": "portrait",
+                    "key": "product-card-img-ratio-portrait"
                 }
             ],
             "options": [
@@ -161,7 +199,10 @@
                     "value": "portrait",
                     "key": "product-card-img-ratio-portrait"
                 }
-            ]
+            ],
+            "public": true,
+            "searchable": true,
+            "multichoice": true
         },
         {
             "type": "static",
@@ -192,6 +233,11 @@
                     "label": "الافتراضي (Default)",
                     "value": "default",
                     "key": "header-layout-default"
+                },
+                {
+                    "label": "المبسّط (Lite)",
+                    "value": "lite",
+                    "key": "header-layout-lite"
                 }
             ],
             "options": [
@@ -217,7 +263,7 @@
             "description": "الروابط التي لا تتسع في السطر تنتقل إلى قائمة منسدلة باسم «المزيد» في آخر القائمة. عند الإيقاف تمتد القائمة على أكثر من سطر.",
             "id": "enable_more_menu",
             "format": "switch",
-            "required": false,
+            "required": true,
             "value": true,
             "selected": true,
             "conditions": [
@@ -229,7 +275,8 @@
             ],
             "groups": [
                 "header"
-            ]
+            ],
+            "public": true
         },
         {
             "type": "boolean",
@@ -238,7 +285,7 @@
             "description": "اسم المتجر ووصفه وروابط التواصل الاجتماعي وبيانات التواصل أسفل اللوجو (في رأس الصفحة المبسّط فقط)",
             "id": "header_show_store_info",
             "format": "switch",
-            "required": false,
+            "required": true,
             "value": false,
             "selected": false,
             "conditions": [
@@ -250,7 +297,8 @@
             ],
             "groups": [
                 "header"
-            ]
+            ],
+            "public": true
         },
         {
             "type": "boolean",
@@ -259,7 +307,7 @@
             "description": "عند إلغاء التفعيل تظهر معلومات المتجر في جميع الصفحات",
             "id": "header_store_info_home_only",
             "format": "switch",
-            "required": false,
+            "required": true,
             "value": true,
             "selected": true,
             "conditions": [
@@ -276,7 +324,8 @@
             ],
             "groups": [
                 "header"
-            ]
+            ],
+            "public": true
         },
         {
             "id": "header_is_sticky",
@@ -285,12 +334,13 @@
             "type": "boolean",
             "icon": "sicon-toggle-off",
             "format": "switch",
-            "required": false,
+            "required": true,
             "value": false,
             "selected": false,
             "groups": [
                 "header"
-            ]
+            ],
+            "public": true
         },
         {
             "id": "header_show_wishlist",
@@ -299,12 +349,13 @@
             "type": "boolean",
             "icon": "sicon-toggle-off",
             "format": "switch",
-            "required": false,
+            "required": true,
             "value": true,
             "selected": true,
             "groups": [
                 "header"
-            ]
+            ],
+            "public": true
         },
         {
             "type": "boolean",
@@ -313,12 +364,13 @@
             "description": null,
             "id": "topnav_is_dark",
             "format": "switch",
-            "required": false,
+            "required": true,
             "value": true,
             "selected": false,
             "groups": [
                 "header"
-            ]
+            ],
+            "public": true
         },
         {
             "type": "boolean",
@@ -327,12 +379,13 @@
             "description": "مثل صفحة الهبوط ، المدونة ،الصفحات التعريفية",
             "id": "important_links",
             "format": "switch",
-            "required": false,
+            "required": true,
             "value": true,
             "selected": true,
             "groups": [
                 "header"
-            ]
+            ],
+            "public": true
         },
         {
             "type": "static",
@@ -352,6 +405,11 @@
                     "label": "اظهار الصورة كاملةً في المنتصف (Contain)",
                     "value": "contain",
                     "key": "f4adec13-6e4c-654b-b978-b2807935ced9"
+                },
+                {
+                    "label": "تغطية الصورة كامل المساحة مع المحافظة على أبعاد الصورة (Cover)",
+                    "value": "cover",
+                    "key": "e9c8ea8f-c5c6-234e-935-3bce269afde4"
                 }
             ],
             "options": [
@@ -367,7 +425,10 @@
                 }
             ],
             "source": "Manual",
-            "required": true
+            "required": true,
+            "searchable": true,
+            "multichoice": true,
+            "public": true
         },
         {
             "type": "boolean",
@@ -376,9 +437,10 @@
             "description": null,
             "id": "vertical_fixed_products",
             "format": "switch",
-            "required": false,
+            "required": true,
             "value": false,
-            "selected": false
+            "selected": false,
+            "public": true
         },
         {
             "type": "boolean",
@@ -408,12 +470,13 @@
             "description": null,
             "id": "footer_is_dark",
             "format": "switch",
-            "required": false,
+            "required": true,
             "value": true,
             "selected": false,
             "groups": [
                 "footer"
-            ]
+            ],
+            "public": true
         },
         {
             "type": "boolean",
@@ -422,12 +485,13 @@
             "description": "يعرض أسفل الصفحة كاملًا في الجوال كما في التصميم السابق، بدلًا من عرض محتواه داخل نافذة «حسابي».",
             "id": "footer_show_on_mobile",
             "format": "switch",
-            "required": false,
+            "required": true,
             "value": false,
             "selected": false,
             "groups": [
                 "footer"
-            ]
+            ],
+            "public": true
         },
         {
             "type": "static",
@@ -448,9 +512,10 @@
             "description": null,
             "id": "product_show_breadcrumbs",
             "format": "switch",
-            "required": false,
+            "required": true,
             "value": true,
-            "selected": true
+            "selected": true,
+            "public": true
         },
         {
             "type": "boolean",
@@ -459,9 +524,10 @@
             "description": null,
             "id": "product_index_show_breadcrumbs",
             "format": "switch",
-            "required": false,
+            "required": true,
             "value": true,
-            "selected": true
+            "selected": true,
+            "public": true
         },
         {
             "type": "boolean",
@@ -470,9 +536,10 @@
             "description": null,
             "id": "enable_add_product_toast",
             "format": "switch",
-            "required": false,
+            "required": true,
             "value": true,
-            "selected": true
+            "selected": true,
+            "public": true
         },
         {
             "type": "boolean",
@@ -481,9 +548,10 @@
             "description": "يظهر زر إشعار التوفر في بطاقات المنتجات التي نفذت كميتها",
             "id": "notify_when_available_in_card",
             "format": "switch",
-            "required": false,
+            "required": true,
             "value": true,
-            "selected": true
+            "selected": true,
+            "public": true
         },
         {
             "type": "boolean",
@@ -492,9 +560,10 @@
             "description": null,
             "id": "sticky_add_to_cart",
             "format": "switch",
-            "required": false,
+            "required": true,
             "value": true,
-            "selected": true
+            "selected": true,
+            "public": true
         },
         {
             "type": "boolean",
@@ -503,9 +572,10 @@
             "description": "تظهر الخيارات ملخّصة في صف واحد ويفتحها الزائر عند الحاجة، في صفحة المنتج والسلة. عند الإيقاف تظهر الخيارات كاملة مباشرة. ملاحظة: المنتجات التي لها خياران أو أقل تعرض خياراتها كاملة دائمًا، حتى عند تفعيل هذا الخيار.",
             "id": "product_options_collapsible",
             "format": "switch",
-            "required": false,
+            "required": true,
             "value": true,
-            "selected": true
+            "selected": true,
+            "public": true
         },
         {
             "type": "boolean",
@@ -514,9 +584,10 @@
             "description": null,
             "id": "show_tags",
             "format": "switch",
-            "required": false,
+            "required": true,
             "value": true,
-            "selected": true
+            "selected": true,
+            "public": true
         },
         {
             "id": "slider_background_size",
@@ -531,6 +602,11 @@
                     "label": "اظهار الصورة كاملةً في المنتصف (Contain)",
                     "value": "contain",
                     "key": "f4adec13-6e4c-433b-b141-b2807935ced9"
+                },
+                {
+                    "label": "تغطية الصورة كامل المساحة مع المحافظة على أبعاد الصورة (Cover)",
+                    "value": "cover",
+                    "key": "e9c8ea8f-c5c6-438e-9d45-3bce269afde4"
                 }
             ],
             "options": [
@@ -546,7 +622,10 @@
                 }
             ],
             "source": "Manual",
-            "required": true
+            "required": true,
+            "public": true,
+            "searchable": true,
+            "multichoice": true
         },
         {
             "type": "boolean",
