@@ -1,7 +1,12 @@
 node_modules/
-vendor/
-.idea/
-.vscode/
+dist/
+.wrangler/
+wrangler.jsonc
+.env
+.env.*
 .DS_Store
-*.log
-storage/
+stats.html
+coverage/
+tsconfig.tsbuildinfo
+.tanstack/
+app/routeTree.gen.ts
