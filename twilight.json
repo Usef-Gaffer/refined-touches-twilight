@@ -23,7 +23,8 @@
         "component-youtube",
         "menu-images",
         "filters",
-        "component-featured-products"
+        "component-featured-products",
+        "component-random-testimonials"
     ],
     "groups": [
         {
