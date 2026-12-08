@@ -142,7 +142,7 @@ salla theme doctor               # فحص صحة الثيم قبل النشر
 ## النشر على سلة (Partners Portal)
 
 1. **حساب شريك**: أنشئ حساباً على <https://salla.partners> ثم أنشئ **متجراً تجريبياً (Demo Store)**.
-2. **مستودع GitHub**: ارفع محتوى `twilight-theme/` إلى مستودع (حدّث `repository` في `twilight.json`).
+2. **مستودع GitHub**: ارفع هذا المستودع إلى GitHub (اضبط `repository` في `twilight.json`).
 3. **ربط الثيم**: من البوابة → *Themes* → *Add New Theme* → اختر *Connect GitHub* وحدّد المستودع والفرع.
 4. **بناء تلقائي**: عند كل `push` يبني Twilight المحرك الثيم على بيئة سلة.
 5. **فحص محلي**: شغّل `salla theme doctor` وتأكد من عدم وجود أخطاء (hooks، متغيرات، صلاحيات).
@@ -150,7 +150,7 @@ salla theme doctor               # فحص صحة الثيم قبل النشر
 7. **النشر**: بعد موافقة فريق سلة → *Publish* ليظهر الثيم للمتاجر في متجر الثيمات.
 8. **تحديث الإصدارات**: ارفع رقم `version` في `twilight.json` مع كل تحديث قبل إعادة النشر.
 
-> ملاحظة: متغيّر `repository` حالياً `https://github.com/Usef-Gaffer/lamsa.git` — استبدله بمستودعك الحقيقي.
+> `repository` مضبوط على `https://github.com/Usef-Gaffer/refined-touches-twilight.git` (مستودع الثيم المخصّص — ملفات الثيم في الجذر مباشرة).
 
 ---
 
